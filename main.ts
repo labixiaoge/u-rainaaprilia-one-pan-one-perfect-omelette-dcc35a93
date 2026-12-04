@@ -16,6 +16,9 @@ if (!entry) {
   throw new Error("entry must not be empty");
 }
 if (entry.length > 1000) {
+  // The recipe is exactly 998 characters after trim (entry.txt is 999
+  // bytes including its trailing newline), leaving 2 characters of
+  // headroom under the 1–1000 gate — do not pad the text any further.
   throw new Error(`entry must be at most 1000 characters, got ${entry.length}`);
 }
 
